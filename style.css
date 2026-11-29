@@ -1,0 +1,356 @@
+/* 1. General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111019;
+    color: #ffffff;
+}
+
+
+/* 2. Dashboard Layout */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 3. Sidebar */
+
+.sidebar {
+    width: 250px;
+    background-color: #191722;
+    padding: 25px 15px;
+    border-right: 1px solid #302c3b;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+    padding-left: 10px;
+    color: #a77bff;
+}
+
+.nav-heading {
+    font-size: 12px;
+    color: #888393;
+    margin: 25px 10px 12px;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: #c5c1cf;
+    padding: 13px 12px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #30263f;
+    color: #b58aff;
+}
+
+
+/* 4. Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+
+/* 5. Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.date {
+    font-size: 12px;
+    color: #aaa5b5;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #aaa5b5;
+}
+
+.profile {
+    width: 42px;
+    height: 42px;
+    background-color: #30263f;
+    color: #c8a9ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+
+/* 6. Statistics Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background-color: #211e2b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #302c3b;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #8050d9;
+}
+
+.stat-card p {
+    color: #aaa5b5;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+}
+
+.completed-card {
+    background-color: #1d3029;
+}
+
+.pending-card {
+    background-color: #352d1e;
+}
+
+.overdue-card {
+    background-color: #252b3b;
+}
+
+
+/* 7. Task Section */
+
+.task-section h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* 8. Filter Buttons */
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    border: none;
+    background-color: #282431;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #8050d9;
+}
+
+
+/* 9. Search Input */
+
+#search-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    background-color: #211e2b;
+    border: 1px solid #302c3b;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+#search-input:focus {
+    border-color: #9b6af0;
+}
+
+#search-input::placeholder {
+    color: #888393;
+}
+
+
+/* 10. Task Cards */
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #211e2b;
+    padding: 18px;
+    border: 1px solid #302c3b;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.task-card:hover {
+    border-color: #8050d9;
+    transform: translateY(-2px);
+}
+
+.task-card input {
+    width: 18px;
+    height: 18px;
+    accent-color: #9661ed;
+    cursor: pointer;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task-info p {
+    font-size: 13px;
+}
+
+.task-card span {
+    font-size: 13px;
+    color: #aaa5b5;
+}
+
+
+/* 11. Priority Colours */
+
+.high-priority {
+    color: #ff7777;
+}
+
+.medium-priority {
+    color: #e9bd63;
+}
+
+.low-priority {
+    color: #60cf87;
+}
+
+
+/* 12. Add Task Button */
+
+.add-task-btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8050df, #9659ed);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-task-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+
+/* 13. Responsive Design */
+
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .task-card {
+        gap: 10px;
+        padding: 14px;
+    }
+
+}
