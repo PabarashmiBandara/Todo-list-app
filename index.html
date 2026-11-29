@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TodoFlow - Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">✓ TodoFlow</h2>
+
+            <nav>
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="#" class="nav-link active">Overview</a>
+                <a href="#" class="nav-link">My Tasks</a>
+                <a href="#" class="nav-link">Upcoming</a>
+                <a href="#" class="nav-link">Completed</a>
+
+                <p class="nav-heading">PREFERENCES</p>
+
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <p class="date">MY TASK MANAGER</p>
+
+                    <h1>Good morning!</h1>
+
+                    <p class="subtitle">
+                        Let's make today productive.
+                    </p>
+                </div>
+
+                <div class="profile">
+                    JD
+                </div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="total-tasks">0</h2>
+                </div>
+
+                <div class="stat-card completed-card">
+                    <p>Completed</p>
+                    <h2 id="completed-tasks">0</h2>
+                </div>
+
+                <div class="stat-card pending-card">
+                    <p>Pending</p>
+                    <h2 id="pending-tasks">0</h2>
+                </div>
+
+                <div class="stat-card overdue-card">
+                    <p>Overdue</p>
+                    <h2 id="overdue-tasks">0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- Tasks -->
+            <section class="task-section">
+
+                <div class="task-header">
+
+                    <h2>My Tasks</h2>
+
+                    <div class="filters">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Pending</button>
+                        <button class="filter-btn">Completed</button>
+                    </div>
+
+                </div>
+
+
+                <!-- Search -->
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search tasks..."
+                >
+
+
+                <!-- Task List -->
+                <div id="task-list">
+
+                    <!-- Sample Task 1 -->
+                    <div class="task-card">
+
+                        <input type="checkbox">
+
+                        <div class="task-info">
+                            <h3>Complete Java assignment</h3>
+                            <p class="high-priority">High priority</p>
+                        </div>
+
+                        <span>Today</span>
+
+                    </div>
+
+
+                    <!-- Sample Task 2 -->
+                    <div class="task-card">
+
+                        <input type="checkbox">
+
+                        <div class="task-info">
+                            <h3>Work on portfolio project</h3>
+                            <p class="medium-priority">Medium priority</p>
+                        </div>
+
+                        <span>Tomorrow</span>
+
+                    </div>
+
+
+                    <!-- Sample Task 3 -->
+                    <div class="task-card">
+
+                        <input type="checkbox">
+
+                        <div class="task-info">
+                            <h3>Read a book</h3>
+                            <p class="low-priority">Low priority</p>
+                        </div>
+
+                        <span>Dec 02</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Add Task Button -->
+                <button class="add-task-btn" id="add-task-btn">
+                    + Add New Task
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
