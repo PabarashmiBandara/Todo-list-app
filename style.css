@@ -394,3 +394,8 @@ body {
     background: #44445a;
     color: white;
 }
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+}

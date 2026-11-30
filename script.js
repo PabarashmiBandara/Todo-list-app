@@ -3,6 +3,8 @@ const taskList = document.getElementById("task-list");
 const addTaskBtn = document.getElementById("add-task-btn");
 const searchInput = document.getElementById("search-input");
 
+const filterButtons = document.querySelectorAll(".filter-btn");
+
 // Statistics elements
 const totalTasks = document.getElementById("total-tasks");
 const completedTasks = document.getElementById("completed-tasks");
@@ -44,7 +46,7 @@ saveTaskBtn.addEventListener("click", function () {
     taskCard.classList.add("task-card");
 
     taskCard.innerHTML = `
-        <input type="checkbox">
+        <input type="checkbox" class="task-checkbox">
 
         <div class="task-info">
             <h3>${taskName}</h3>
@@ -56,6 +58,7 @@ saveTaskBtn.addEventListener("click", function () {
 
     // Add the task to the task list
     taskList.appendChild(taskCard);
+    updateStatistics();
 
     // Clear the input field
     newTaskInput.value = "";
@@ -64,3 +67,103 @@ saveTaskBtn.addEventListener("click", function () {
     addTaskForm.hidden = true;
 
 });
+
+
+// Update task completion
+taskList.addEventListener("change", function (event) {
+
+    if (event.target.classList.contains("task-checkbox")) {
+
+        const taskCard = event.target.closest(".task-card");
+        const taskTitle = taskCard.querySelector("h3");
+
+        if (event.target.checked) {
+            taskTitle.classList.add("completed");
+        } else {
+            taskTitle.classList.remove("completed");
+        }
+
+    }
+
+    updateStatistics();
+
+});
+
+
+// Update task statistics
+function updateStatistics() {
+
+    const allTasks = taskList.querySelectorAll(".task-card");
+    const completed = taskList.querySelectorAll(".task-checkbox:checked");
+
+    const total = allTasks.length;
+    const completedCount = completed.length;
+    const pendingCount = total - completedCount;
+
+    totalTasks.textContent = total;
+    completedTasks.textContent = completedCount;
+    pendingTasks.textContent = pendingCount;
+
+}
+
+updateStatistics();
+
+
+
+ // Filter tasks
+filterButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        filterButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterAndSearchTasks();
+
+    });
+
+});
+
+// Search tasks
+function filterAndSearchTasks() {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    // Get the currently selected filter
+    const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
+
+    const allTasks = taskList.querySelectorAll(".task-card");
+
+    allTasks.forEach(function (task) {
+
+        const taskName = task.querySelector("h3").textContent.toLowerCase();
+        const checkbox = task.querySelector(".task-checkbox");
+
+        const matchesSearch = taskName.includes(searchText);
+
+        let matchesFilter = false;
+
+        if (activeFilter === "all") {
+            matchesFilter = true;
+        }
+        else if (activeFilter === "pending") {
+            matchesFilter = !checkbox.checked;
+        }
+        else if (activeFilter === "completed") {
+            matchesFilter = checkbox.checked;
+        }
+
+        if (matchesSearch && matchesFilter) {
+            task.style.display = "flex";
+        } else {
+            task.style.display = "none";
+        }
+
+    });
+}
+
+// Search event
+searchInput.addEventListener("input", filterAndSearchTasks);

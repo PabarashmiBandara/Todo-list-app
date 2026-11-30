@@ -92,9 +92,9 @@
                     <h2>My Tasks</h2>
 
                     <div class="filters">
-                        <button class="filter-btn active">All</button>
-                        <button class="filter-btn">Pending</button>
-                        <button class="filter-btn">Completed</button>
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
                     </div>
 
                 </div>
@@ -114,7 +114,7 @@
                     <!-- Sample Task 1 -->
                     <div class="task-card">
 
-                        <input type="checkbox">
+                        <input type="checkbox" class="task-checkbox">
 
                         <div class="task-info">
                             <h3>Complete Java assignment</h3>
@@ -129,7 +129,7 @@
                     <!-- Sample Task 2 -->
                     <div class="task-card">
 
-                        <input type="checkbox">
+                        <input type="checkbox" class="task-checkbox">
 
                         <div class="task-info">
                             <h3>Work on portfolio project</h3>
@@ -144,7 +144,7 @@
                     <!-- Sample Task 3 -->
                     <div class="task-card">
 
-                        <input type="checkbox">
+                        <input type="checkbox" class="task-checkbox">
 
                         <div class="task-info">
                             <h3>Read a book</h3>
@@ -177,7 +177,7 @@
                             <button id="cancel-task-btn">Cancel</button>
                         </div>
 
-                </div>
+            </div>
 
             </section>
 
