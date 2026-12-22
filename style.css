@@ -416,3 +416,20 @@ body {
     background-color: #8050d9;
     color: white;
 }
+
+/* Delete Task Button */
+.delete-task-btn {
+    padding: 8px 14px;
+    background-color: #35232c;
+    color: #ff7777;
+    border: 1px solid #60343e;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-task-btn:hover {
+    background-color: #dc3545;
+    color: white;
+}

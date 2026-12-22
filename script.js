@@ -257,6 +257,7 @@ function renderTasks() {
             <span>No due date</span>
 
             <button class="edit-task-btn">Edit</button>
+            <button class="delete-task-btn">Delete</button>
         `;
 
         taskCard.querySelector("h3").textContent = task.title;
@@ -308,6 +309,48 @@ taskList.addEventListener("click", function (event) {
             newTaskInput.focus();
         }
 
+    }
+
+});
+
+// Delete a task
+taskList.addEventListener("click", function (event) {
+
+    if (event.target.classList.contains("delete-task-btn")) {
+
+        const taskCard = event.target.closest(".task-card");
+
+        const taskId = Number(taskCard.dataset.id);
+
+        // Confirm deletion
+        const confirmed = confirm(
+            "Are you sure you want to delete this task?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        // Remove the selected task
+        tasks = tasks.filter(function (task) {
+            return task.id !== taskId;
+        });
+
+        // Cancel editing if the deleted task was being edited
+        if (editingTaskId === taskId) {
+            editingTaskId = null;
+            newTaskInput.value = "";
+            saveTaskBtn.textContent = "Add Task";
+            addTaskForm.hidden = true;
+        }
+
+        // Save updated tasks
+        saveTasks();
+
+        // Display updated tasks
+        renderTasks();
+
+        filterAndSearchTasks();
     }
 
 });
