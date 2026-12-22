@@ -66,24 +66,17 @@ saveTaskBtn.addEventListener("click", function () {
         return;
     }
 
-    // Create a new task card
-    const taskCard = document.createElement("div");
-    taskCard.classList.add("task-card");
+    // Create a new task object
+    const newTask = {
+        id: Date.now(),
+        title: taskName,
+        priority: "medium",
+        dueDate: "",
+        completed: false
+    };
 
-    taskCard.innerHTML = `
-        <input type="checkbox" class="task-checkbox">
-
-        <div class="task-info">
-            <h3>${taskName}</h3>
-            <p class="medium-priority">Medium priority</p>
-        </div>
-
-        <span>New Task</span>
-    `;
-
-    // Add the task to the task list
-    taskList.appendChild(taskCard);
-    updateStatistics();
+    // Add the new task to the array
+    tasks.push(newTask);
 
     // Clear the input field
     newTaskInput.value = "";
@@ -91,8 +84,12 @@ saveTaskBtn.addEventListener("click", function () {
     // Hide the form
     addTaskForm.hidden = true;
 
-});
+    // Display updated tasks
+    renderTasks();
 
+    filterAndSearchTasks();
+
+});
 
 // Update task completion
 taskList.addEventListener("change", function (event) {
@@ -100,17 +97,23 @@ taskList.addEventListener("change", function (event) {
     if (event.target.classList.contains("task-checkbox")) {
 
         const taskCard = event.target.closest(".task-card");
-        const taskTitle = taskCard.querySelector("h3");
 
-        if (event.target.checked) {
-            taskTitle.classList.add("completed");
-        } else {
-            taskTitle.classList.remove("completed");
+        const taskId = Number(taskCard.dataset.id);
+
+        // Find the corresponding task
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        // Update completion status
+        if (task) {
+            task.completed = event.target.checked;
         }
 
-    }
+        renderTasks();
 
-    updateStatistics();
+        filterAndSearchTasks();
+    }
 
 });
 
@@ -118,22 +121,20 @@ taskList.addEventListener("change", function (event) {
 // Update task statistics
 function updateStatistics() {
 
-    const allTasks = taskList.querySelectorAll(".task-card");
-    const completed = taskList.querySelectorAll(".task-checkbox:checked");
+    const total = tasks.length;
 
-    const total = allTasks.length;
-    const completedCount = completed.length;
+    const completedCount = tasks.filter(function (task) {
+        return task.completed;
+    }).length;
+
     const pendingCount = total - completedCount;
 
     totalTasks.textContent = total;
     completedTasks.textContent = completedCount;
     pendingTasks.textContent = pendingCount;
+    overdueTasks.textContent = 0;
 
 }
-
-updateStatistics();
-
-
 
  // Filter tasks
 filterButtons.forEach(function (button) {
@@ -192,3 +193,46 @@ function filterAndSearchTasks() {
 
 // Search event
 searchInput.addEventListener("input", filterAndSearchTasks);
+
+// Render tasks from the array
+function renderTasks() {
+
+    taskList.innerHTML = "";
+
+    tasks.forEach(function (task) {
+
+        const taskCard = document.createElement("div");
+
+        taskCard.classList.add("task-card");
+        taskCard.dataset.id = task.id;
+
+        taskCard.innerHTML = `
+            <input type="checkbox" class="task-checkbox">
+
+            <div class="task-info">
+                <h3></h3>
+                <p class="${task.priority}-priority">
+                    ${task.priority} priority
+                </p>
+            </div>
+
+            <span>No due date</span>
+        `;
+
+        taskCard.querySelector("h3").textContent = task.title;
+        
+        // Display task completion status
+        taskCard.querySelector(".task-checkbox").checked = task.completed;
+
+        if (task.completed) {
+            taskCard.querySelector("h3").classList.add("completed");
+        }
+
+        taskList.appendChild(taskCard);
+
+    });
+
+    updateStatistics();
+}
+
+renderTasks();
