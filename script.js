@@ -1,5 +1,5 @@
 // Task data
-let tasks = [
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [
     {
         id: 1,
         title: "Complete Java assignment",
@@ -78,6 +78,9 @@ saveTaskBtn.addEventListener("click", function () {
     // Add the new task to the array
     tasks.push(newTask);
 
+    // Save tasks to local storage
+    saveTasks();
+
     // Clear the input field
     newTaskInput.value = "";
 
@@ -108,6 +111,7 @@ taskList.addEventListener("change", function (event) {
         // Update completion status
         if (task) {
             task.completed = event.target.checked;
+            saveTasks();
         }
 
         renderTasks();
@@ -233,6 +237,13 @@ function renderTasks() {
     });
 
     updateStatistics();
+}
+
+// Save tasks to local storage
+function saveTasks() {
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
 }
 
 renderTasks();
