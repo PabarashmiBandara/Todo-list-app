@@ -1,3 +1,28 @@
+// Task data
+let tasks = [
+    {
+        id: 1,
+        title: "Complete Java assignment",
+        priority: "high",
+        dueDate: "",
+        completed: false
+    },
+    {
+        id: 2,
+        title: "Work on portfolio project",
+        priority: "medium",
+        dueDate: "",
+        completed: false
+    },
+    {
+        id: 3,
+        title: "Read a book",
+        priority: "low",
+        dueDate: "",
+        completed: false
+    }
+];
+
 // Select HTML elements
 const taskList = document.getElementById("task-list");
 const addTaskBtn = document.getElementById("add-task-btn");
