@@ -39,6 +39,8 @@ const overdueTasks = document.getElementById("overdue-tasks");
 // Add task form elements
 const addTaskForm = document.getElementById("add-task-form");
 const newTaskInput = document.getElementById("new-task-input");
+const taskPriority = document.getElementById("task-priority");
+const taskDueDate = document.getElementById("task-due-date");
 const saveTaskBtn = document.getElementById("save-task-btn");
 const cancelTaskBtn = document.getElementById("cancel-task-btn");
 
@@ -51,6 +53,8 @@ addTaskBtn.addEventListener("click", function () {
     editingTaskId = null;
 
     newTaskInput.value = "";
+    taskPriority.value = "medium";
+    taskDueDate.value = "";
 
     saveTaskBtn.textContent = "Add Task";
 
@@ -66,6 +70,8 @@ cancelTaskBtn.addEventListener("click", function () {
     addTaskForm.hidden = true;
 
     newTaskInput.value = "";
+    taskPriority.value = "medium";
+    taskDueDate.value = "";
 
     editingTaskId = null;
 
@@ -77,6 +83,8 @@ cancelTaskBtn.addEventListener("click", function () {
 saveTaskBtn.addEventListener("click", function () {
 
     const taskName = newTaskInput.value.trim();
+    const priority = taskPriority.value;
+    const dueDate = taskDueDate.value;
 
     // Check whether the input is empty
     if (taskName === "") {
@@ -94,6 +102,8 @@ saveTaskBtn.addEventListener("click", function () {
         // Update the existing task
         if (task) {
             task.title = taskName;
+            task.priority = priority;
+            task.dueDate = dueDate;
         }
 
     } else {
@@ -102,8 +112,8 @@ saveTaskBtn.addEventListener("click", function () {
         const newTask = {
             id: Date.now(),
             title: taskName,
-            priority: "medium",
-            dueDate: "",
+            priority: priority,
+            dueDate: dueDate,
             completed: false
         };
 
@@ -116,8 +126,11 @@ saveTaskBtn.addEventListener("click", function () {
     // Reset the editing mode
     editingTaskId = null;
 
-    // Clear and reset the form
+    // Reset the form
     newTaskInput.value = "";
+    taskPriority.value = "medium";
+    taskDueDate.value = "";
+
     saveTaskBtn.textContent = "Add Task";
     addTaskForm.hidden = true;
 
@@ -127,6 +140,8 @@ saveTaskBtn.addEventListener("click", function () {
     filterAndSearchTasks();
 
 });
+
+    
 
 // Update task completion
 taskList.addEventListener("change", function (event) {
@@ -254,13 +269,17 @@ function renderTasks() {
                 </p>
             </div>
 
-            <span>No due date</span>
+            <span class="task-due-date"></span>
 
             <button class="edit-task-btn">Edit</button>
             <button class="delete-task-btn">Delete</button>
         `;
 
         taskCard.querySelector("h3").textContent = task.title;
+
+        // Display task due date
+        taskCard.querySelector(".task-due-date").textContent =
+            task.dueDate || "No due date";
         
         // Display task completion status
         taskCard.querySelector(".task-checkbox").checked = task.completed;
@@ -301,6 +320,8 @@ taskList.addEventListener("click", function (event) {
             editingTaskId = task.id;
 
             newTaskInput.value = task.title;
+            taskPriority.value = task.priority;
+            taskDueDate.value = task.dueDate || "";
 
             addTaskForm.hidden = false;
 

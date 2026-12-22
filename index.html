@@ -125,6 +125,27 @@
                             placeholder="Enter your task..."
                         >
 
+                    <!-- Task Priority and Due Date -->
+                    <div class="task-fields">
+
+                        <div class="form-field">
+                            <label for="task-priority">Priority</label>
+
+                            <select id="task-priority">
+                                <option value="high">High Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="low">Low Priority</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="task-due-date">Due Date</label>
+
+                            <input type="date" id="task-due-date">
+                        </div>
+
+                    </div>
+
                         <div class="form-buttons">
                             <button id="save-task-btn">Add Task</button>
                             <button id="cancel-task-btn">Cancel</button>
