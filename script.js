@@ -42,20 +42,38 @@ const newTaskInput = document.getElementById("new-task-input");
 const saveTaskBtn = document.getElementById("save-task-btn");
 const cancelTaskBtn = document.getElementById("cancel-task-btn");
 
+// Track the task being edited
+let editingTaskId = null;
+
 // Show the add task form
 addTaskBtn.addEventListener("click", function () {
+
+    editingTaskId = null;
+
+    newTaskInput.value = "";
+
+    saveTaskBtn.textContent = "Add Task";
+
     addTaskForm.hidden = false;
+
     newTaskInput.focus();
+
 });
 
 // Hide the add task form
 cancelTaskBtn.addEventListener("click", function () {
+
     addTaskForm.hidden = true;
+
     newTaskInput.value = "";
+
+    editingTaskId = null;
+
+    saveTaskBtn.textContent = "Add Task";
+
 });
 
-
-// Save a new task
+// Save a new task or update an existing task
 saveTaskBtn.addEventListener("click", function () {
 
     const taskName = newTaskInput.value.trim();
@@ -66,25 +84,41 @@ saveTaskBtn.addEventListener("click", function () {
         return;
     }
 
-    // Create a new task object
-    const newTask = {
-        id: Date.now(),
-        title: taskName,
-        priority: "medium",
-        dueDate: "",
-        completed: false
-    };
+    // Check whether we are editing a task
+    if (editingTaskId !== null) {
 
-    // Add the new task to the array
-    tasks.push(newTask);
+        const task = tasks.find(function (item) {
+            return item.id === editingTaskId;
+        });
+
+        // Update the existing task
+        if (task) {
+            task.title = taskName;
+        }
+
+    } else {
+
+        // Create a new task
+        const newTask = {
+            id: Date.now(),
+            title: taskName,
+            priority: "medium",
+            dueDate: "",
+            completed: false
+        };
+
+        tasks.push(newTask);
+    }
 
     // Save tasks to local storage
     saveTasks();
 
-    // Clear the input field
-    newTaskInput.value = "";
+    // Reset the editing mode
+    editingTaskId = null;
 
-    // Hide the form
+    // Clear and reset the form
+    newTaskInput.value = "";
+    saveTaskBtn.textContent = "Add Task";
     addTaskForm.hidden = true;
 
     // Display updated tasks
@@ -221,6 +255,8 @@ function renderTasks() {
             </div>
 
             <span>No due date</span>
+
+            <button class="edit-task-btn">Edit</button>
         `;
 
         taskCard.querySelector("h3").textContent = task.title;
@@ -245,5 +281,35 @@ function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 
 }
+
+// Edit an existing task
+taskList.addEventListener("click", function (event) {
+
+    if (event.target.classList.contains("edit-task-btn")) {
+
+        const taskCard = event.target.closest(".task-card");
+
+        const taskId = Number(taskCard.dataset.id);
+
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        if (task) {
+
+            editingTaskId = task.id;
+
+            newTaskInput.value = task.title;
+
+            addTaskForm.hidden = false;
+
+            saveTaskBtn.textContent = "Save Changes";
+
+            newTaskInput.focus();
+        }
+
+    }
+
+});
 
 renderTasks();

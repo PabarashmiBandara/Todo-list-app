@@ -399,3 +399,20 @@ body {
     text-decoration: line-through;
     opacity: 0.5;
 }
+
+/* Edit Task Button */
+.edit-task-btn {
+    padding: 8px 14px;
+    background-color: #30263f;
+    color: #b58aff;
+    border: 1px solid #49365f;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-task-btn:hover {
+    background-color: #8050d9;
+    color: white;
+}
