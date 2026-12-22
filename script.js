@@ -170,6 +170,21 @@ taskList.addEventListener("change", function (event) {
 
 });
 
+// Check whether a task is overdue
+function isOverdue(task) {
+
+    if (task.completed || !task.dueDate) {
+        return false;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const dueDate = new Date(task.dueDate + "T00:00:00");
+
+    return dueDate < today;
+
+}
 
 // Update task statistics
 function updateStatistics() {
@@ -182,10 +197,14 @@ function updateStatistics() {
 
     const pendingCount = total - completedCount;
 
+    const overdueCount = tasks.filter(function (task) {
+        return isOverdue(task);
+    }).length;
+
     totalTasks.textContent = total;
     completedTasks.textContent = completedCount;
     pendingTasks.textContent = pendingCount;
-    overdueTasks.textContent = 0;
+    overdueTasks.textContent = overdueCount;
 
 }
 
@@ -280,6 +299,16 @@ function renderTasks() {
         // Display task due date
         taskCard.querySelector(".task-due-date").textContent =
             task.dueDate || "No due date";
+
+        // Highlight overdue tasks
+        if (isOverdue(task)) {
+
+        taskCard.classList.add("overdue-task");
+
+        taskCard.querySelector(".task-due-date").textContent =
+        "Overdue: " + task.dueDate;
+
+}
         
         // Display task completion status
         taskCard.querySelector(".task-checkbox").checked = task.completed;

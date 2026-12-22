@@ -477,3 +477,22 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Overdue Task Card */
+.task-card.overdue-task {
+    border-color: #a64d58;
+}
+
+.task-card.overdue-task .task-due-date {
+    color: #ff7777;
+    font-weight: bold;
+}
+
+/* Overdue Statistics Card */
+.overdue-card {
+    background-color: #35232c;
+}
+
+.overdue-card h2 {
+    color: #ff7777;
+}
