@@ -22,14 +22,17 @@
             <nav>
                 <p class="nav-heading">WORKSPACE</p>
 
-                <a href="#" class="nav-link active">Overview</a>
-                <a href="#" class="nav-link">My Tasks</a>
-                <a href="#" class="nav-link">Upcoming</a>
-                <a href="#" class="nav-link">Completed</a>
+                <a href="#" class="nav-link active" data-page="overview">Overview</a>
+
+                <a href="#" class="nav-link" data-page="tasks">My Tasks</a>
+
+                <a href="#" class="nav-link" data-page="upcoming">Upcoming</a>
+
+                <a href="#" class="nav-link" data-page="completed">Completed</a>
 
                 <p class="nav-heading">PREFERENCES</p>
 
-                <a href="#" class="nav-link">Settings</a>
+                <a href="#" class="nav-link" data-page="settings">Settings</a>
             </nav>
 
         </aside>
@@ -44,9 +47,9 @@
                 <div>
                     <p class="date">MY TASK MANAGER</p>
 
-                    <h1>Good morning!</h1>
+                    <h1 id="page-title">Good morning!</h1>
 
-                    <p class="subtitle">
+                    <p class="subtitle" id="page-subtitle">
                         Let's make today productive.
                     </p>
                 </div>
@@ -59,7 +62,7 @@
 
 
             <!-- Statistics -->
-            <section class="stats">
+            <section class="stats" id="stats-section">
 
                 <div class="stat-card">
                     <p>Total Tasks</p>
@@ -89,7 +92,7 @@
 
                 <div class="task-header">
 
-                    <h2>My Tasks</h2>
+                    <h2 id="task-section-title">My Tasks</h2>
 
                     <div class="filters">
                         <button class="filter-btn active" data-filter="all">All</button>

@@ -30,6 +30,16 @@ const searchInput = document.getElementById("search-input");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+// Navigation elements
+const navLinks = document.querySelectorAll(".nav-link");
+const pageTitle = document.getElementById("page-title");
+const pageSubtitle = document.getElementById("page-subtitle");
+const statsSection = document.getElementById("stats-section");
+const taskSectionTitle = document.getElementById("task-section-title");
+
+// Track the current page
+let currentPage = "overview";
+
 // Statistics elements
 const totalTasks = document.getElementById("total-tasks");
 const completedTasks = document.getElementById("completed-tasks");
@@ -254,7 +264,31 @@ function filterAndSearchTasks() {
             matchesFilter = checkbox.checked;
         }
 
-        if (matchesSearch && matchesFilter) {
+        // Find the task data
+        const taskId = Number(task.dataset.id);
+
+        const taskData = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        // Filter according to the selected page
+        let matchesPage = true;
+
+        if (currentPage === "upcoming") {
+
+            matchesPage = Boolean(
+                taskData.dueDate &&
+                !taskData.completed &&
+                !isOverdue(taskData)
+            );
+
+        } else if (currentPage === "completed") {
+
+            matchesPage = taskData.completed;
+
+        }
+
+        if (matchesSearch && matchesFilter && matchesPage) {
             task.style.display = "flex";
         } else {
             task.style.display = "none";
@@ -402,6 +436,77 @@ taskList.addEventListener("click", function (event) {
 
         filterAndSearchTasks();
     }
+
+});
+
+// Sidebar navigation
+navLinks.forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const selectedPage = link.dataset.page;
+
+        // Settings will be implemented later
+        if (selectedPage === "settings") {
+            return;
+        }
+
+        currentPage = selectedPage;
+
+        // Update active navigation link
+        navLinks.forEach(function (item) {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+        // Reset search and filters
+        searchInput.value = "";
+
+        filterButtons.forEach(function (button) {
+            button.classList.toggle(
+                "active",
+                button.dataset.filter === "all"
+            );
+        });
+
+        // Update page content
+        if (currentPage === "overview") {
+
+            pageTitle.textContent = "Good morning!";
+            pageSubtitle.textContent = "Let's make today productive.";
+            taskSectionTitle.textContent = "My Tasks";
+            statsSection.style.display = "grid";
+
+        } else if (currentPage === "tasks") {
+
+            pageTitle.textContent = "My Tasks";
+            pageSubtitle.textContent = "Manage and organize your tasks.";
+            taskSectionTitle.textContent = "All Tasks";
+            statsSection.style.display = "none";
+
+        } else if (currentPage === "upcoming") {
+
+            pageTitle.textContent = "Upcoming";
+            pageSubtitle.textContent = "Stay ahead of your deadlines.";
+            taskSectionTitle.textContent = "Upcoming Tasks";
+            statsSection.style.display = "none";
+
+        } else if (currentPage === "completed") {
+
+            pageTitle.textContent = "Completed";
+            pageSubtitle.textContent = "Review your accomplishments.";
+            taskSectionTitle.textContent = "Completed Tasks";
+            statsSection.style.display = "none";
+
+        }
+
+        // Apply page filtering
+        filterAndSearchTasks();
+
+    });
 
 });
 
