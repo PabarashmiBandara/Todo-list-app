@@ -29,6 +29,7 @@ const addTaskBtn = document.getElementById("add-task-btn");
 const searchInput = document.getElementById("search-input");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
+const filterContainer = document.querySelector(".filters");
 
 // Navigation elements
 const navLinks = document.querySelectorAll(".nav-link");
@@ -36,6 +37,11 @@ const pageTitle = document.getElementById("page-title");
 const pageSubtitle = document.getElementById("page-subtitle");
 const statsSection = document.getElementById("stats-section");
 const taskSectionTitle = document.getElementById("task-section-title");
+
+// Empty state elements
+const emptyState = document.getElementById("empty-state");
+const emptyTitle = document.getElementById("empty-title");
+const emptyMessage = document.getElementById("empty-message");
 
 // Track the current page
 let currentPage = "overview";
@@ -295,6 +301,50 @@ function filterAndSearchTasks() {
         }
 
     });
+
+    updateEmptyState();
+}
+
+// Update the empty task state
+function updateEmptyState() {
+
+    const allTasks = taskList.querySelectorAll(".task-card");
+
+    const visibleTasks = Array.from(allTasks).filter(function (task) {
+        return task.style.display !== "none";
+    });
+
+    // Hide empty state when tasks are visible
+    emptyState.hidden = visibleTasks.length > 0;
+
+    // Display the appropriate message
+    if (searchInput.value.trim() !== "") {
+
+        emptyTitle.textContent = "No matching tasks";
+        emptyMessage.textContent = "Try another search.";
+
+    } else if (currentPage === "completed") {
+
+        emptyTitle.textContent = "No completed tasks yet";
+        emptyMessage.textContent = "Tasks you complete will appear here.";
+
+    } else if (currentPage === "upcoming") {
+
+        emptyTitle.textContent = "No upcoming tasks";
+        emptyMessage.textContent = "Your upcoming deadlines will appear here.";
+
+    } else if (tasks.length === 0) {
+
+        emptyTitle.textContent = "No tasks yet";
+        emptyMessage.textContent = "Add a new task to get started.";
+
+    } else {
+
+        emptyTitle.textContent = "No matching tasks";
+        emptyMessage.textContent = "Try changing your filters.";
+
+    }
+
 }
 
 // Search event
@@ -356,6 +406,7 @@ function renderTasks() {
     });
 
     updateStatistics();
+    filterAndSearchTasks();
 }
 
 // Save tasks to local storage
@@ -454,6 +505,31 @@ navLinks.forEach(function (link) {
         }
 
         currentPage = selectedPage;
+
+        // Reset the task form when changing pages
+        cancelTaskBtn.click();
+
+        // Show or hide task filters
+        if (currentPage === "upcoming" || currentPage === "completed") {
+
+            filterContainer.style.display = "none";
+
+        } else {
+
+            filterContainer.style.display = "flex";
+
+        }
+
+        // Hide Add New Task on the Completed page
+        if (currentPage === "completed") {
+
+            addTaskBtn.style.display = "none";
+
+        } else {
+
+            addTaskBtn.style.display = "block";
+
+        }
 
         // Update active navigation link
         navLinks.forEach(function (item) {

@@ -496,3 +496,34 @@ body {
 .overdue-card h2 {
     color: #ff7777;
 }
+
+/* Empty Task State */
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: #211e2b;
+    border: 1px dashed #49365f;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+.empty-icon {
+    font-size: 40px;
+    color: #a77bff;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: #aaa5b5;
+    line-height: 1.5;
+}
