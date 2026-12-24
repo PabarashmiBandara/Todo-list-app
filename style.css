@@ -675,3 +675,236 @@ body {
 #category-filter:focus {
     border-color: #a77bff;
 }
+
+/* Settings Page */
+.settings-section {
+    max-width: 800px;
+}
+
+.settings-section[hidden] {
+    display: none;
+}
+
+.settings-card {
+    background-color: #211e2b;
+    border: 1px solid #302c3b;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.settings-card h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.settings-card p {
+    color: #aaa5b5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.settings-field {
+    margin-top: 20px;
+}
+
+.task-section[hidden] {
+    display: none;
+}
+
+#save-settings-btn {
+    margin-top: 0;
+}
+
+/* Light Mode */
+body.light-mode {
+    background-color: #f5f3fa;
+    color: #1e1b2e;
+    color-scheme: light;
+}
+
+/* Sidebar */
+body.light-mode .sidebar {
+    background-color: #ffffff;
+    border-color: #e3dfee;
+}
+
+body.light-mode .logo {
+    color: #7042c1;
+}
+
+body.light-mode .nav-heading {
+    color: #777184;
+}
+
+body.light-mode .nav-link {
+    color: #514b60;
+}
+
+body.light-mode .nav-link:hover,
+body.light-mode .nav-link.active {
+    background-color: #ede5fc;
+    color: #7042c1;
+}
+
+/* Header */
+body.light-mode .subtitle,
+body.light-mode .date {
+    color: #777184;
+}
+
+body.light-mode .profile {
+    background-color: #ede5fc;
+    color: #7042c1;
+}
+
+/* Cards and Sections */
+body.light-mode .stat-card,
+body.light-mode .task-card,
+body.light-mode .calendar-section,
+body.light-mode .settings-card,
+body.light-mode .empty-state,
+body.light-mode .add-task-form {
+    background-color: #ffffff;
+    border-color: #e3dfee;
+}
+
+/* Statistics */
+body.light-mode .stat-card p {
+    color: #615b70;
+}
+
+body.light-mode .completed-card {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+body.light-mode .pending-card {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+body.light-mode .overdue-card {
+    background-color: #fee2e2;
+}
+
+body.light-mode .overdue-card h2 {
+    color: #b91c1c;
+}
+
+/* Inputs and Dropdowns */
+body.light-mode #search-input,
+body.light-mode #category-filter,
+body.light-mode .form-field input,
+body.light-mode .form-field select,
+body.light-mode .add-task-form input {
+    background-color: #ffffff;
+    color: #1e1b2e;
+    border-color: #d6d0e2;
+    color-scheme: light;
+}
+
+/* Filter Buttons */
+body.light-mode .filter-btn {
+    background-color: #e9e5f0;
+    color: #514b60;
+}
+
+body.light-mode .filter-btn.active,
+body.light-mode .filter-btn:hover {
+    background-color: #8050d9;
+    color: #ffffff;
+}
+
+/* Task Information */
+body.light-mode .task-due-date,
+body.light-mode .settings-card p,
+body.light-mode .form-field label,
+body.light-mode .category-filter-container label,
+body.light-mode .empty-state p {
+    color: #615b70;
+}
+
+body.light-mode .high-priority {
+    color: #b91c1c;
+}
+
+body.light-mode .medium-priority {
+    color: #92400e;
+}
+
+body.light-mode .low-priority {
+    color: #15803d;
+}
+
+/* Edit and Delete Buttons */
+body.light-mode .edit-task-btn {
+    background-color: #ede5fc;
+    border-color: #d8c6f7;
+    color: #7042c1;
+}
+
+body.light-mode .delete-task-btn {
+    background-color: #fee2e2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* Calendar */
+body.light-mode .calendar-header h2 {
+    color: #1e1b2e;
+}
+
+body.light-mode .calendar-weekdays {
+    color: #615b70;
+}
+
+body.light-mode .calendar-day {
+    background-color: #f5f3fa;
+    border-color: #e3dfee;
+    color: #1e1b2e;
+}
+
+body.light-mode .calendar-day.today {
+    border-color: #8050d9;
+}
+
+body.light-mode .calendar-day.selected {
+    background-color: #8050d9;
+    color: #ffffff;
+}
+
+/* Overdue Tasks */
+body.light-mode .task-card.overdue-task {
+    border-color: #f87171;
+}
+
+body.light-mode .task-card.overdue-task .task-due-date {
+    color: #b91c1c;
+}
+
+/* Category Badges */
+body.light-mode .category-general {
+    background-color: #e9e5f0;
+    color: #514b60;
+}
+
+body.light-mode .category-university {
+    background-color: #ede5fc;
+    color: #7042c1;
+}
+
+body.light-mode .category-work {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+body.light-mode .category-personal {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+body.light-mode .category-projects {
+    background-color: #fef3c7;
+    color: #92400e;
+}

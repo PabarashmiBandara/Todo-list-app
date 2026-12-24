@@ -119,10 +119,58 @@
 
             </section>
 
+            <!-- Settings Section -->
+            <section class="settings-section" id="settings-section" hidden>
+
+                <!-- Profile Settings -->
+                <div class="settings-card">
+
+                    <h2>Profile</h2>
+
+                    <p>Personalize your workspace.</p>
+
+                    <div class="form-field settings-field">
+
+                        <label for="settings-name">Display Name</label>
+
+                        <input
+                            type="text"
+                            id="settings-name"
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Appearance Settings -->
+                <div class="settings-card">
+
+                    <h2>Appearance</h2>
+
+                    <p>Choose your preferred application theme.</p>
+
+                    <div class="form-field settings-field">
+
+                        <label for="settings-theme">Theme</label>
+
+                        <select id="settings-theme">
+                            <option value="dark">Dark Mode</option>
+                            <option value="light">Light Mode</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <button id="save-settings-btn" class="add-task-btn">
+                    Save Preferences
+                </button>
+
+            </section>
 
             <!-- Tasks -->
-            <section class="task-section">
-
+            <section class="task-section" id="task-section">
                 <div class="task-header">
 
                     <h2 id="task-section-title">My Tasks</h2>

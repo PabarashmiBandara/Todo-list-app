@@ -37,7 +37,21 @@ const navLinks = document.querySelectorAll(".nav-link");
 const pageTitle = document.getElementById("page-title");
 const pageSubtitle = document.getElementById("page-subtitle");
 const statsSection = document.getElementById("stats-section");
+const settingsSection = document.getElementById("settings-section");
+const taskSection = document.getElementById("task-section");
 const taskSectionTitle = document.getElementById("task-section-title");
+
+// Settings elements
+const settingsName = document.getElementById("settings-name");
+const settingsTheme = document.getElementById("settings-theme");
+const saveSettingsBtn = document.getElementById("save-settings-btn");
+const profile = document.querySelector(".profile");
+
+// Load saved preferences
+let settings = JSON.parse(localStorage.getItem("settings")) || {
+    name: "",
+    theme: "dark"
+};
 
 // Calendar elements
 const calendarSection = document.getElementById("calendar-section");
@@ -571,12 +585,12 @@ taskList.addEventListener("click", function (event) {
 
                 const selectedPage = link.dataset.page;
 
-                // Settings will be implemented later
-                if (selectedPage === "settings") {
-                    return;
-                }
 
         currentPage = selectedPage;
+
+        // Show or hide Settings and Tasks
+        settingsSection.hidden = currentPage !== "settings";
+        taskSection.hidden = currentPage === "settings";
 
         // Show the calendar only on the Calendar page
         calendarSection.hidden = currentPage !== "calendar";
@@ -632,7 +646,7 @@ taskList.addEventListener("click", function (event) {
         // Update page content
         if (currentPage === "overview") {
 
-            pageTitle.textContent = "Good morning!";
+            pageTitle.textContent = getGreeting();
             pageSubtitle.textContent = "Let's make today productive.";
             taskSectionTitle.textContent = "My Tasks";
             statsSection.style.display = "grid";
@@ -663,6 +677,12 @@ taskList.addEventListener("click", function (event) {
             pageTitle.textContent = "Completed";
             pageSubtitle.textContent = "Review your accomplishments.";
             taskSectionTitle.textContent = "Completed Tasks";
+            statsSection.style.display = "none";
+
+        } else if (currentPage === "settings") {
+
+            pageTitle.textContent = "Settings";
+            pageSubtitle.textContent = "Personalize and manage your workspace.";
             statsSection.style.display = "none";
 
         }
@@ -818,5 +838,99 @@ calendarGrid.addEventListener("click", function (event) {
     filterAndSearchTasks();
 
 });
+
+// Generate a personalized greeting
+function getGreeting() {
+
+    const hour = new Date().getHours();
+
+    let greeting;
+
+    if (hour < 12) {
+        greeting = "Good morning";
+    } else if (hour < 18) {
+        greeting = "Good afternoon";
+    } else {
+        greeting = "Good evening";
+    }
+
+    if (settings.name) {
+
+        const firstName = settings.name.split(" ")[0];
+
+        greeting += ", " + firstName;
+
+    }
+
+    return greeting + "!";
+
+}
+
+// Update profile information
+function updateProfile() {
+
+    const name = settings.name.trim();
+
+    if (name === "") {
+
+        profile.textContent = "TF";
+
+    } else {
+
+        const initials = name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(function (word) {
+                return word.charAt(0).toUpperCase();
+            })
+            .join("");
+
+        profile.textContent = initials;
+
+    }
+
+    if (currentPage === "overview") {
+        pageTitle.textContent = getGreeting();
+    }
+
+}
+
+// Apply the selected theme
+function applyTheme() {
+
+    document.body.classList.toggle(
+        "light-mode",
+        settings.theme === "light"
+    );
+
+}
+
+// Save user preferences
+saveSettingsBtn.addEventListener("click", function () {
+
+    settings.name = settingsName.value.trim();
+
+    settings.theme = settingsTheme.value;
+
+    localStorage.setItem(
+        "settings",
+        JSON.stringify(settings)
+    );
+
+    updateProfile();
+
+    applyTheme();
+
+    alert("Preferences saved successfully!");
+
+});
+
+// Load preferences into the settings form
+settingsName.value = settings.name;
+settingsTheme.value = settings.theme;
+
+updateProfile();
+
+applyTheme();
 
 renderTasks();
