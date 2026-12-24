@@ -26,6 +26,8 @@
 
                 <a href="#" class="nav-link" data-page="tasks">My Tasks</a>
 
+                <a href="#" class="nav-link" data-page="calendar">Calendar</a>
+
                 <a href="#" class="nav-link" data-page="upcoming">Upcoming</a>
 
                 <a href="#" class="nav-link" data-page="completed">Completed</a>
@@ -86,6 +88,37 @@
 
             </section>
 
+            <!-- Calendar Section -->
+            <section class="calendar-section" id="calendar-section" hidden>
+
+                <div class="calendar-header">
+
+                    <button id="prev-month-btn">&lt;</button>
+
+                    <h2 id="calendar-month">December 2026</h2>
+
+                    <button id="next-month-btn">&gt;</button>
+
+                </div>
+
+                <!-- Days of the week -->
+                <div class="calendar-weekdays">
+
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+
+                </div>
+
+                <!-- Calendar dates -->
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+            </section>
+
 
             <!-- Tasks -->
             <section class="task-section">
@@ -109,6 +142,22 @@
                     id="search-input"
                     placeholder="Search tasks..."
                 >
+
+                <!-- Category Filter -->
+                <div class="category-filter-container">
+
+                    <label for="category-filter">Category</label>
+
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="general">General</option>
+                        <option value="university">University</option>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="projects">Projects</option>
+                    </select>
+
+                </div>
 
 
                 <!-- Task List -->
@@ -159,6 +208,21 @@
 
                             <input type="date" id="task-due-date">
                         </div>
+
+                    </div>
+
+                    <!-- Task Category -->
+                    <div class="form-field category-field">
+
+                        <label for="task-category">Category</label>
+
+                        <select id="task-category">
+                            <option value="general" selected>General</option>
+                            <option value="university">University</option>
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="projects">Projects</option>
+                        </select>
 
                     </div>
 

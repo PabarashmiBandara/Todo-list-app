@@ -27,6 +27,7 @@ let tasks = JSON.parse(localStorage.getItem("tasks")) || [
 const taskList = document.getElementById("task-list");
 const addTaskBtn = document.getElementById("add-task-btn");
 const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 const filterContainer = document.querySelector(".filters");
@@ -37,6 +38,18 @@ const pageTitle = document.getElementById("page-title");
 const pageSubtitle = document.getElementById("page-subtitle");
 const statsSection = document.getElementById("stats-section");
 const taskSectionTitle = document.getElementById("task-section-title");
+
+// Calendar elements
+const calendarSection = document.getElementById("calendar-section");
+const calendarGrid = document.getElementById("calendar-grid");
+const calendarMonth = document.getElementById("calendar-month");
+const prevMonthBtn = document.getElementById("prev-month-btn");
+const nextMonthBtn = document.getElementById("next-month-btn");
+
+// Calendar data
+let currentMonth = new Date().getMonth();
+let currentYear = new Date().getFullYear();
+let selectedCalendarDate = "";
 
 // Empty state elements
 const emptyState = document.getElementById("empty-state");
@@ -57,6 +70,7 @@ const addTaskForm = document.getElementById("add-task-form");
 const newTaskInput = document.getElementById("new-task-input");
 const taskPriority = document.getElementById("task-priority");
 const taskDueDate = document.getElementById("task-due-date");
+const taskCategory = document.getElementById("task-category");
 const saveTaskBtn = document.getElementById("save-task-btn");
 const cancelTaskBtn = document.getElementById("cancel-task-btn");
 
@@ -70,8 +84,9 @@ addTaskBtn.addEventListener("click", function () {
 
     newTaskInput.value = "";
     taskPriority.value = "medium";
-    taskDueDate.value = "";
-
+    taskCategory.value = "general";
+    taskDueDate.value =
+        currentPage === "calendar" ? selectedCalendarDate : "";
     saveTaskBtn.textContent = "Add Task";
 
     addTaskForm.hidden = false;
@@ -87,6 +102,7 @@ cancelTaskBtn.addEventListener("click", function () {
 
     newTaskInput.value = "";
     taskPriority.value = "medium";
+    taskCategory.value = "general";
     taskDueDate.value = "";
 
     editingTaskId = null;
@@ -101,6 +117,7 @@ saveTaskBtn.addEventListener("click", function () {
     const taskName = newTaskInput.value.trim();
     const priority = taskPriority.value;
     const dueDate = taskDueDate.value;
+    const category = taskCategory.value;
 
     // Check whether the input is empty
     if (taskName === "") {
@@ -120,18 +137,20 @@ saveTaskBtn.addEventListener("click", function () {
             task.title = taskName;
             task.priority = priority;
             task.dueDate = dueDate;
+            task.category = category;
         }
 
     } else {
 
         // Create a new task
         const newTask = {
-            id: Date.now(),
-            title: taskName,
-            priority: priority,
-            dueDate: dueDate,
-            completed: false
-        };
+        id: Date.now(),
+        title: taskName,
+        priority: priority,
+        dueDate: dueDate,
+        category: category,
+        completed: false
+    };
 
         tasks.push(newTask);
     }
@@ -145,6 +164,7 @@ saveTaskBtn.addEventListener("click", function () {
     // Reset the form
     newTaskInput.value = "";
     taskPriority.value = "medium";
+    taskCategory.value = "general";
     taskDueDate.value = "";
 
     saveTaskBtn.textContent = "Add Task";
@@ -245,6 +265,7 @@ filterButtons.forEach(function (button) {
 function filterAndSearchTasks() {
 
     const searchText = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value;
 
     // Get the currently selected filter
     const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
@@ -288,13 +309,39 @@ function filterAndSearchTasks() {
                 !isOverdue(taskData)
             );
 
-        } else if (currentPage === "completed") {
+        } else if (currentPage === "calendar") {
+
+            const monthString =
+                currentYear + "-" +
+                String(currentMonth + 1).padStart(2, "0");
+
+            if (selectedCalendarDate !== "") {
+
+                matchesPage =
+                    taskData.dueDate === selectedCalendarDate;
+
+            } else {
+
+                matchesPage = Boolean(
+                    taskData.dueDate &&
+                    taskData.dueDate.startsWith(monthString)
+                );
+
+            }
+
+            } else if (currentPage === "completed") {
 
             matchesPage = taskData.completed;
 
         }
 
-        if (matchesSearch && matchesFilter && matchesPage) {
+        // Show or hide matching tasks
+        // Check whether the task matches the selected category
+        const matchesCategory =
+            selectedCategory === "all" ||
+            (taskData.category || "general") === selectedCategory;
+
+        if (matchesSearch && matchesFilter && matchesPage && matchesCategory) {
             task.style.display = "flex";
         } else {
             task.style.display = "none";
@@ -304,6 +351,7 @@ function filterAndSearchTasks() {
 
     updateEmptyState();
 }
+
 
 // Update the empty task state
 function updateEmptyState() {
@@ -333,6 +381,11 @@ function updateEmptyState() {
         emptyTitle.textContent = "No upcoming tasks";
         emptyMessage.textContent = "Your upcoming deadlines will appear here.";
 
+    } else if (currentPage === "calendar") {
+
+        emptyTitle.textContent = "No scheduled tasks";
+        emptyMessage.textContent = "There are no tasks scheduled for this period.";
+
     } else if (tasks.length === 0) {
 
         emptyTitle.textContent = "No tasks yet";
@@ -349,6 +402,9 @@ function updateEmptyState() {
 
 // Search event
 searchInput.addEventListener("input", filterAndSearchTasks);
+
+// Category filter event
+categoryFilter.addEventListener("change", filterAndSearchTasks);
 
 // Render tasks from the array
 function renderTasks() {
@@ -370,6 +426,7 @@ function renderTasks() {
                 <p class="${task.priority}-priority">
                     ${task.priority} priority
                 </p>
+                <span class="category-badge"></span>
             </div>
 
             <span class="task-due-date"></span>
@@ -379,6 +436,15 @@ function renderTasks() {
         `;
 
         taskCard.querySelector("h3").textContent = task.title;
+
+        // Display task category
+        const category = task.category || "general";
+
+        const categoryBadge = taskCard.querySelector(".category-badge");
+
+        categoryBadge.textContent = category;
+
+        categoryBadge.classList.add("category-" + category);
 
         // Display task due date
         taskCard.querySelector(".task-due-date").textContent =
@@ -405,8 +471,13 @@ function renderTasks() {
 
     });
 
-    updateStatistics();
-    filterAndSearchTasks();
+        updateStatistics();
+        filterAndSearchTasks();
+
+    // Refresh calendar task indicators
+    if (currentPage === "calendar") {
+        renderCalendar();
+    }
 }
 
 // Save tasks to local storage
@@ -436,6 +507,7 @@ taskList.addEventListener("click", function (event) {
             newTaskInput.value = task.title;
             taskPriority.value = task.priority;
             taskDueDate.value = task.dueDate || "";
+            taskCategory.value = task.category || "general";
 
             addTaskForm.hidden = false;
 
@@ -490,21 +562,29 @@ taskList.addEventListener("click", function (event) {
 
 });
 
-// Sidebar navigation
-navLinks.forEach(function (link) {
+        // Sidebar navigation
+        navLinks.forEach(function (link) {
 
-    link.addEventListener("click", function (event) {
+            link.addEventListener("click", function (event) {
 
-        event.preventDefault();
+                event.preventDefault();
 
-        const selectedPage = link.dataset.page;
+                const selectedPage = link.dataset.page;
 
-        // Settings will be implemented later
-        if (selectedPage === "settings") {
-            return;
-        }
+                // Settings will be implemented later
+                if (selectedPage === "settings") {
+                    return;
+                }
 
         currentPage = selectedPage;
+
+        // Show the calendar only on the Calendar page
+        calendarSection.hidden = currentPage !== "calendar";
+
+        if (currentPage === "calendar") {
+            selectedCalendarDate = "";
+            renderCalendar();
+        }
 
         // Reset the task form when changing pages
         cancelTaskBtn.click();
@@ -540,6 +620,7 @@ navLinks.forEach(function (link) {
 
         // Reset search and filters
         searchInput.value = "";
+        categoryFilter.value = "all";
 
         filterButtons.forEach(function (button) {
             button.classList.toggle(
@@ -555,6 +636,13 @@ navLinks.forEach(function (link) {
             pageSubtitle.textContent = "Let's make today productive.";
             taskSectionTitle.textContent = "My Tasks";
             statsSection.style.display = "grid";
+
+        } else if (currentPage === "calendar") {
+
+            pageTitle.textContent = "Calendar";
+            pageSubtitle.textContent = "Plan your tasks and deadlines.";
+            taskSectionTitle.textContent = "Scheduled Tasks";
+            statsSection.style.display = "none";
 
         } else if (currentPage === "tasks") {
 
@@ -583,6 +671,151 @@ navLinks.forEach(function (link) {
         filterAndSearchTasks();
 
     });
+
+});
+
+// Generate calendar dates
+function renderCalendar() {
+
+    calendarGrid.innerHTML = "";
+
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+
+    const daysInMonth = new Date(
+        currentYear,
+        currentMonth + 1,
+        0
+    ).getDate();
+
+    // Display month and year
+    calendarMonth.textContent = new Date(
+        currentYear,
+        currentMonth
+    ).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+    });
+
+    // Create empty spaces before the first day
+    for (let i = 0; i < firstDay; i++) {
+
+        const emptyDay = document.createElement("div");
+
+        emptyDay.classList.add("calendar-day", "empty");
+
+        calendarGrid.appendChild(emptyDay);
+
+    }
+
+    // Create calendar days
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const dayElement = document.createElement("button");
+
+        dayElement.classList.add("calendar-day");
+
+        dayElement.textContent = day;
+
+        // Create a date in YYYY-MM-DD format
+        const dateString =
+            currentYear + "-" +
+            String(currentMonth + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+        dayElement.dataset.date = dateString;
+
+        // Highlight the selected date
+        if (dateString === selectedCalendarDate) {
+            dayElement.classList.add("selected");
+        }
+
+        // Highlight today's date
+        const today = new Date();
+
+        if (
+            day === today.getDate() &&
+            currentMonth === today.getMonth() &&
+            currentYear === today.getFullYear()
+        ) {
+            dayElement.classList.add("today");
+        }
+
+        // Check whether tasks exist on this date
+        const hasTasks = tasks.some(function (task) {
+            return task.dueDate === dateString;
+        });
+
+        if (hasTasks) {
+
+            const taskDot = document.createElement("div");
+
+            taskDot.classList.add("calendar-task-dot");
+
+            dayElement.appendChild(taskDot);
+
+        }
+
+        calendarGrid.appendChild(dayElement);
+
+    }
+
+}
+
+// Previous month
+prevMonthBtn.addEventListener("click", function () {
+
+    currentMonth--;
+
+    if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+    }
+
+    selectedCalendarDate = "";
+
+    taskSectionTitle.textContent = "Scheduled Tasks";
+
+    renderCalendar();
+    filterAndSearchTasks();
+
+});
+
+// Next month
+nextMonthBtn.addEventListener("click", function () {
+
+    currentMonth++;
+
+    if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+    }
+
+    selectedCalendarDate = "";
+
+    taskSectionTitle.textContent = "Scheduled Tasks";
+
+    renderCalendar();
+    filterAndSearchTasks();
+
+});
+
+// Select a calendar date
+calendarGrid.addEventListener("click", function (event) {
+
+    const selectedDay = event.target.closest(".calendar-day");
+
+    if (!selectedDay || !selectedDay.dataset.date) {
+        return;
+    }
+
+    selectedCalendarDate = selectedDay.dataset.date;
+
+    taskSectionTitle.textContent =
+        "Tasks for " + selectedCalendarDate;
+
+    renderCalendar();
+
+    filterAndSearchTasks();
 
 });
 

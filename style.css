@@ -527,3 +527,151 @@ body {
     color: #aaa5b5;
     line-height: 1.5;
 }
+
+/* Calendar Section */
+.calendar-section {
+    background-color: #211e2b;
+    border: 1px solid #302c3b;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.calendar-section[hidden] {
+    display: none;
+}
+
+/* Calendar Header */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.calendar-header button {
+    padding: 8px 15px;
+    background-color: #30263f;
+    color: #b58aff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background-color: #8050d9;
+    color: white;
+}
+
+/* Weekday Labels */
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    color: #aaa5b5;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Calendar Day */
+.calendar-day {
+    min-height: 65px;
+    padding: 10px;
+    background-color: #191722;
+    border: 1px solid #302c3b;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+.calendar-day:hover {
+    border-color: #a77bff;
+}
+
+.calendar-day.today {
+    border-color: #a77bff;
+}
+
+.calendar-day.selected {
+    background-color: #8050d9;
+}
+
+.calendar-day.empty {
+    visibility: hidden;
+}
+
+/* Task Indicator */
+.calendar-task-dot {
+    width: 6px;
+    height: 6px;
+    margin: 7px auto 0;
+    background-color: #a77bff;
+    border-radius: 50%;
+}
+
+.calendar-day.selected .calendar-task-dot {
+    background-color: white;
+}
+
+/* Mobile Calendar */
+@media (max-width: 600px) {
+    .calendar-section {
+        padding: 12px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 45px;
+        padding: 5px;
+    }
+}
+
+/* Task Category Field */
+.category-field {
+    margin-top: 15px;
+}
+
+/* Category Filter */
+.category-filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.category-filter-container label {
+    color: #aaa5b5;
+    font-size: 14px;
+}
+
+#category-filter {
+    padding: 10px 15px;
+    background-color: #211e2b;
+    color: white;
+    border: 1px solid #302c3b;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    color-scheme: dark;
+}
+
+#category-filter:focus {
+    border-color: #a77bff;
+}
